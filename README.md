@@ -1,0 +1,18 @@
+# pagina-bia
+
+Página pessoal da Beatriz Ferriani: abertura, sobre, interesses e contato.
+
+**No ar:** <https://bia.lucafchala.com> (Cloudflare Workers, só arquivos estáticos; publica cada push na `main`).
+
+## Como é feito
+
+Um arquivo só, `index.html`, com o CSS e o JavaScript dentro, sem build. As fontes (Cormorant Garamond e DM Sans) vêm do Google Fonts.
+
+- `wrangler.jsonc` publica a raiz do repositório como site.
+- `.assetsignore` lista o que **não** pode ir ao ar (`.git`, a configuração do wrangler). Arquivo novo que não seja da página entra nessa lista.
+
+Para ver localmente, abra o `index.html` no navegador, ou rode `npx wrangler dev`.
+
+## Pendente
+
+- **Contato:** o e-mail (`beatriz@example.com`), o Instagram e o WhatsApp ainda são exemplos. Faltam os endereços de verdade.

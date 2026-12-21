@@ -4,3 +4,4 @@
 .assetsignore
 .wrangler
 wrangler.jsonc
+README.md
