@@ -1,0 +1,6 @@
+# O site é a raiz do repositório: sem isto, o wrangler publica também a pasta .git.
+.git
+.gitignore
+.assetsignore
+.wrangler
+wrangler.jsonc
