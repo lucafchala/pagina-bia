@@ -15,7 +15,7 @@
       --dark: #0E0C0A;
       --gold: #C9A96E;
       --gold-light: #E8D5A8;
-      --muted: #6B6560;
+      --muted: #948C84;
       --accent: #8B1A2E;
     }
 
@@ -27,10 +27,16 @@
       font-family: 'DM Sans', sans-serif;
       font-weight: 300;
       overflow-x: hidden;
-      cursor: none;
     }
 
-    /* Custom cursor */
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    /* Cursor desenhado: só com mouse de verdade e depois do primeiro movimento.
+       Em tablet, ou com o script fora do ar, o ponteiro normal sumia sem nada no lugar. */
+    .cursor, .cursor-ring { opacity: 0; }
+    .com-cursor .cursor, .com-cursor .cursor-ring { opacity: 1; }
+    .com-cursor, .com-cursor a { cursor: none; }
+
     .cursor {
       position: fixed;
       width: 8px;
@@ -135,7 +141,7 @@
 
     .hero-eyebrow {
       font-family: 'DM Sans', sans-serif;
-      font-size: 11px;
+      font-size: 12px;
       letter-spacing: 0.35em;
       text-transform: uppercase;
       color: var(--gold);
@@ -188,7 +194,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 11px;
+      font-size: 12px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--muted);
@@ -213,10 +219,9 @@
     .hero-corner {
       position: absolute;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 11px;
+      font-size: 12px;
       letter-spacing: 0.2em;
       color: var(--muted);
-      opacity: 0.6;
     }
 
     .hero-corner--tl { top: 2rem; left: 2rem; }
@@ -240,6 +245,9 @@
     .marquee-track {
       display: flex;
       gap: 0;
+      /* Cada metade cobre a tela inteira, senão a faixa dá um salto quando recomeça. */
+      width: max-content;
+      min-width: 200%;
       animation: marquee 20s linear infinite;
       white-space: nowrap;
     }
@@ -251,6 +259,7 @@
       letter-spacing: 0.15em;
       color: var(--gold);
       padding: 0 3rem;
+      flex: 1 0 auto;
       opacity: 0.7;
     }
 
@@ -289,7 +298,7 @@
     }
 
     .section-label {
-      font-size: 10px;
+      font-size: 12px;
       letter-spacing: 0.4em;
       text-transform: uppercase;
       color: var(--gold);
@@ -344,7 +353,7 @@
     }
 
     .stat-label {
-      font-size: 11px;
+      font-size: 12px;
       letter-spacing: 0.1em;
       color: var(--muted);
     }
@@ -382,7 +391,6 @@
       position: relative;
       overflow: hidden;
       transition: background 0.4s ease;
-      cursor: none;
     }
 
     .interest-card:hover {
@@ -406,7 +414,7 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: 0.9rem;
       color: var(--gold);
-      opacity: 0.6;
+      opacity: 0.8;
       margin-bottom: 1.5rem;
     }
 
@@ -419,7 +427,7 @@
     }
 
     .interest-desc {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--muted);
       line-height: 1.7;
     }
@@ -537,14 +545,14 @@
     }
 
     .contact-link-text {
-      font-size: 13px;
+      font-size: 14px;
       letter-spacing: 0.05em;
       position: relative;
       z-index: 1;
     }
 
     .contact-link-label {
-      font-size: 10px;
+      font-size: 12px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--muted);
@@ -567,21 +575,17 @@
       font-style: italic;
       font-size: 1.4rem;
       color: var(--gold);
-      opacity: 0.6;
+      opacity: 0.8;
     }
 
     .footer-credit {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--muted);
-      opacity: 0.5;
       letter-spacing: 0.1em;
     }
 
     /* ── MOBILE ── */
     @media (max-width: 768px) {
-      body { cursor: auto; }
-      .cursor, .cursor-ring { display: none; }
-      .interest-card { cursor: auto; }
 
       .hero {
         grid-template-columns: 1fr;
@@ -660,26 +664,37 @@
       .interests { padding: 3.5rem 1.2rem; }
       .quote-section { padding: 3.5rem 1.2rem; }
       .contact { padding: 3.5rem 1.2rem; }
+      .contact-link { gap: 0.9rem; }
+      .contact-link-label { letter-spacing: 0.1em; text-align: right; }
     }
 
     /* Scroll reveal */
-    .reveal {
+    .com-js .reveal {
       opacity: 0;
       transform: translateY(30px);
       transition: opacity 0.8s ease, transform 0.8s ease;
     }
 
-    .reveal.visible {
+    .com-js .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
+      .marquee-track { animation: none; }
+      .com-js .reveal { opacity: 1; transform: none; }
+    }
   </style>
+  <script>document.documentElement.classList.add('com-js')</script>
 </head>
 <body>
 
   <div class="cursor" id="cursor"></div>
   <div class="cursor-ring" id="cursorRing"></div>
 
+  <main>
   <!-- ── HERO ── -->
   <section class="hero">
     <span class="hero-corner hero-corner--tl">Beatriz Ferriani — ©2026</span>
@@ -707,7 +722,7 @@
   </section>
 
   <!-- ── MARQUEE ── -->
-  <div class="marquee-wrap">
+  <div class="marquee-wrap" aria-hidden="true">
     <div class="marquee-track">
       <span class="marquee-item">Beatriz <span class="marquee-sep">✦</span></span>
       <span class="marquee-item">São Paulo <span class="marquee-sep">✦</span></span>
@@ -732,7 +747,7 @@
   <!-- ── ABOUT ── -->
   <section class="about">
     <div class="reveal">
-      <div class="about-number">01</div>
+      <div class="about-number" aria-hidden="true">01</div>
       <p class="section-label">Sobre mim</p>
     </div>
     <div>
@@ -843,6 +858,8 @@
     </div>
   </section>
 
+  </main>
+
   <!-- ── FOOTER ── -->
   <footer>
     <span class="footer-sig">Beatriz Ferriani</span>
@@ -854,7 +871,11 @@
     const ring = document.getElementById('cursorRing');
     let mx = 0, my = 0, rx = 0, ry = 0;
 
-    document.addEventListener('mousemove', e => {
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.addEventListener('mousemove', e => {
+      if (!document.documentElement.classList.contains('com-cursor')) {
+        document.documentElement.classList.add('com-cursor');
+        rx = e.clientX; ry = e.clientY;
+      }
       mx = e.clientX; my = e.clientY;
       cursor.style.left = mx + 'px';
       cursor.style.top = my + 'px';
@@ -876,7 +897,7 @@
       });
       el.addEventListener('mouseleave', () => {
         cursor.style.transform = 'translate(-50%, -50%) scale(1)';
-        ring.style.opacity = '1';
+        ring.style.opacity = '';
       });
     });
 
@@ -886,7 +907,7 @@
           e.target.classList.add('visible');
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.05 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
