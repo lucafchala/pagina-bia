@@ -6,7 +6,7 @@ Página pessoal da Beatriz Ferriani: abertura, sobre, interesses e contato.
 
 ## Como é feito
 
-Um arquivo só, `index.html`, com o CSS e o JavaScript dentro, sem build. As fontes (Cormorant Garamond e DM Sans) vêm do Google Fonts.
+Um arquivo só, `index.html`, com o CSS e o JavaScript dentro, sem build. As fontes (Cormorant Garamond e DM Sans) ficam em `fonts/`, no próprio site; nada é pedido ao Google.
 
 - `wrangler.jsonc` publica a raiz do repositório como site.
 - `.assetsignore` lista o que **não** pode ir ao ar (`.git`, a configuração do wrangler). Arquivo novo que não seja da página entra nessa lista.
