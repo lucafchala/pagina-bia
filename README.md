@@ -9,6 +9,7 @@ Página pessoal da Beatriz Ferriani: abertura, sobre, interesses e contato.
 Um arquivo só, `index.html`, com o CSS e o JavaScript dentro, sem build. As fontes (Cormorant Garamond e DM Sans) ficam em `fonts/`, no próprio site; nada é pedido ao Google.
 
 - `wrangler.jsonc` publica a raiz do repositório como site.
+- `_headers` põe os cabeçalhos de segurança (CSP: nada carrega de fora; o site não abre dentro de outro).
 - `.assetsignore` lista o que **não** pode ir ao ar (`.git`, a configuração do wrangler). Arquivo novo que não seja da página entra nessa lista.
 
 Para ver localmente, abra o `index.html` no navegador, ou rode `npx wrangler dev`.
