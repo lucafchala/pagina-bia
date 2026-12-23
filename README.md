@@ -1,6 +1,6 @@
 # pagina-bia
 
-Página pessoal da Beatriz Ferriani: abertura, sobre, interesses e contato.
+Página pessoal da Beatriz Ferriani: abertura, sobre e interesses.
 
 **No ar:** <https://bia.lucafchala.com> (Cloudflare Workers, só arquivos estáticos; publica cada push na `main`).
 
@@ -16,4 +16,4 @@ Para ver localmente, abra o `index.html` no navegador, ou rode `npx wrangler dev
 
 ## Pendente
 
-- **Contato:** o e-mail (`beatriz@example.com`), o Instagram e o WhatsApp ainda são exemplos. Faltam os endereços de verdade.
+- **Contato:** a seção está comentada no `index.html`, porque o e-mail, o Instagram e o WhatsApp eram exemplos. Com os endereços de verdade, é só trocar e tirar o comentário.
