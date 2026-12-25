@@ -879,16 +879,20 @@
       mx = e.clientX; my = e.clientY;
       cursor.style.left = mx + 'px';
       cursor.style.top = my + 'px';
+      if (!andando) animateRing();
     });
 
+    // O anel persegue o cursor e para quando alcança. No celular, sem mouse, o
+    // laço nem começa: rodava a página inteira, gastando bateria à toa.
+    let andando = false;
     function animateRing() {
       rx += (mx - rx) * 0.12;
       ry += (my - ry) * 0.12;
       ring.style.left = rx + 'px';
       ring.style.top = ry + 'px';
-      requestAnimationFrame(animateRing);
+      andando = Math.abs(mx - rx) + Math.abs(my - ry) > 0.1;
+      if (andando) requestAnimationFrame(animateRing);
     }
-    animateRing();
 
     document.querySelectorAll('a, .interest-card').forEach(el => {
       el.addEventListener('mouseenter', () => {
