@@ -1,7 +1,8 @@
-# Cabeçalhos de segurança (o Cloudflare aplica este arquivo aos estáticos). Estilo e script ficam no
-# próprio index.html, daí o 'unsafe-inline'; de fora, nada carrega.
+# Cabeçalhos de segurança (o Cloudflare aplica este arquivo aos estáticos). De fora, nada carrega.
+# Os dois scripts ficam no próprio index.html, e a política os aceita pelo hash: mudou um script,
+# mude o hash aqui (node --test tests/*.test.mjs diz qual), senão ele não roda.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-4WeS1nqFeGkxGmB6Lf6WDWW1NeAKBD60GLtSpJ2yMIo=' 'sha256-9s1oDmE0EDWZwxTEERNiPdDjFni79zdXVAdR1wtB08I='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
